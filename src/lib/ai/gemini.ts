@@ -5,7 +5,7 @@ import { buildRecipePrompt } from '@/lib/ai/prompt'
 import { recipeDraftsSchema, type RecipeDraft } from '@/lib/ai/schema'
 
 const REQUEST_TIMEOUT_MS = 45_000
-const DEFAULT_TEXT_MODEL = 'gemini-4-hydrogen'
+const DEFAULT_TEXT_MODEL = 'gemini-helium'
 
 export type AiErrorCode =
   'config' | 'timeout' | 'quota' | 'provider' | 'invalid_response'

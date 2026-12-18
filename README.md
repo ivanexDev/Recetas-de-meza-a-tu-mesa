@@ -23,7 +23,7 @@ Todas son **solo de servidor** (nunca lleven el prefijo `NEXT_PUBLIC_`) y se lee
 | Variable                 | Obligatoria | Descripción                                                                                |
 | ------------------------ | ----------- | ------------------------------------------------------------------------------------------ |
 | `GEMINI_API_KEY`         | Sí          | API key de Google AI Studio. El texto usa el free tier; no hace falta activar facturación. |
-| `GEMINI_TEXT_MODEL`      | No          | Por defecto `gemini-4-hydrogen`.                                                           |
+| `GEMINI_TEXT_MODEL`      | No          | Por defecto `gemini-helium` (probado y estable; `gemini-4-hydrogen` dio 503/timeouts).     |
 | `CLOUDFLARE_ACCOUNT_ID`  | No\*        | Account ID de Cloudflare. Si falta, las recetas usan las fotos locales de respaldo.        |
 | `CLOUDFLARE_API_TOKEN`   | No\*        | Token con permiso **Workers AI: Read**.                                                    |
 | `CLOUDFLARE_IMAGE_MODEL` | No          | Por defecto `@cf/black-forest-labs/flux-1-schnell`.                                        |

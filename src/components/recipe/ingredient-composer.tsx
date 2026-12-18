@@ -29,7 +29,7 @@ export function IngredientComposer({
   onGenerate,
   isLoading,
   textareaRef,
-  initialValue = DEMO_INPUT,
+  initialValue = '',
 }: IngredientComposerProps) {
   const [value, setValue] = useState(initialValue)
   const [error, setError] = useState<string | null>(null)
