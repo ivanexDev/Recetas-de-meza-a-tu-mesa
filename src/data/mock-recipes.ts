@@ -1,9 +1,13 @@
-import arrozCaldosoImage from '@/assets/mock/arroz-caldoso.jpg'
-import ensaladaTempladaImage from '@/assets/mock/ensalada-templada.jpg'
-import polloSalteadoImage from '@/assets/mock/pollo-salteado.jpg'
 import type { Recipe, RecipeResponse } from '@/types/recipe'
 
 export const DEMO_INPUT = 'pollo, arroz, tomate, ajo, cebolla, aceite de oliva'
+
+/** Fotos locales que se usan como respaldo si la generación con IA falla. */
+export const FALLBACK_IMAGES = [
+  '/mock/arroz-caldoso.jpg',
+  '/mock/pollo-salteado.jpg',
+  '/mock/ensalada-templada.jpg',
+] as const
 
 const RECIPES: Recipe[] = [
   {
@@ -11,7 +15,7 @@ const RECIPES: Recipe[] = [
     title: 'Arroz caldoso de pollo y tomate',
     summary:
       'Un arroz caldoso en una sola sartén: el pollo y el tomate sueltan su jugo mientras el arroz absorbe todo el sabor. Listo en 35 minutos y con ingredientes que ya tienes en casa.',
-    image: arrozCaldosoImage,
+    image: FALLBACK_IMAGES[0],
     imageAlt: 'Arroz cremoso con pollo y tomates servido en un plato hondo',
     servings: 4,
     totalMinutes: 35,
@@ -47,7 +51,7 @@ const RECIPES: Recipe[] = [
     title: 'Pollo salteado con arroz y tomate',
     summary:
       'La opción más rápida: pollo dorado al wok con arroz, tomate y cebolla. Una comida completa en 20 minutos, ideal para cualquier día de la semana.',
-    image: polloSalteadoImage,
+    image: FALLBACK_IMAGES[1],
     imageAlt: 'Pollo salteado con arroz, tomate y cebolla servido en un cuenco',
     servings: 2,
     totalMinutes: 20,
@@ -84,7 +88,7 @@ const RECIPES: Recipe[] = [
     title: 'Ensalada templada de arroz y pollo',
     summary:
       'Ligera, fresca y lista en 25 minutos. El arroz y el pollo todavía templados se mezclan con tomate y un aliño de aceite de oliva.',
-    image: ensaladaTempladaImage,
+    image: FALLBACK_IMAGES[2],
     imageAlt: 'Cuenco de ensalada fresca con tomate, aguacate y verduras',
     servings: 2,
     totalMinutes: 25,

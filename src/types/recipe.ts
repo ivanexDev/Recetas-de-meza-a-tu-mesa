@@ -1,6 +1,4 @@
-import type { StaticImageData } from 'next/image'
-
-export type GenerationStatus = 'idle' | 'loading' | 'success'
+export type GenerationStatus = 'idle' | 'loading' | 'success' | 'error'
 
 export type RecipeDifficulty = 'Fácil' | 'Media'
 
@@ -21,7 +19,7 @@ export interface Recipe {
   id: string
   title: string
   summary: string
-  image: StaticImageData
+  image: string
   imageAlt: string
   servings: number
   totalMinutes: number

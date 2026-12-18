@@ -30,7 +30,6 @@ export function RecipeCard({ recipe, onSelect }: RecipeCardProps) {
           src={recipe.image}
           alt=""
           fill
-          placeholder="blur"
           sizes="(min-width: 1280px) 544px, (min-width: 768px) calc(50vw - 3rem), calc(100vw - 2.5rem)"
           className="object-cover transition duration-500 ease-out group-focus-within:scale-[1.04] group-hover:scale-[1.04] motion-reduce:transform-none motion-reduce:transition-none"
         />
