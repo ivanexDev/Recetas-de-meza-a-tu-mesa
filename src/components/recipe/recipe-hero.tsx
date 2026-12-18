@@ -21,7 +21,6 @@ export function RecipeHero({ recipe, titleId, titleRef }: RecipeHeroProps) {
         alt={recipe.imageAlt}
         fill
         preload
-        placeholder="blur"
         sizes="(min-width: 1280px) 1104px, (min-width: 1024px) calc(100vw - 6rem), (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2.5rem)"
         className="object-cover object-[50%_44%]"
       />

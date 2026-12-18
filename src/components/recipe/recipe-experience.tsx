@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef } from 'react'
 import { Sparkles } from 'lucide-react'
 import { Container } from '@/components/layout/container'
 import { IngredientComposer } from '@/components/recipe/ingredient-composer'
+import { RecipeError } from '@/components/recipe/recipe-error'
 import { RecipeResults } from '@/components/recipe/recipe-results'
 import { RecipeSkeleton } from '@/components/recipe/recipe-skeleton'
 import { useRecipeGenerator } from '@/hooks/use-recipe-generator'
@@ -14,13 +15,16 @@ export function RecipeExperience() {
     response,
     selectedRecipe,
     alternatives,
+    error,
     generate,
+    retry,
     selectRecipe,
   } = useRecipeGenerator()
 
   const textareaRef = useRef<HTMLTextAreaElement>(null)
   const resultsHeadingRef = useRef<HTMLHeadingElement>(null)
   const featuredTitleRef = useRef<HTMLHeadingElement>(null)
+  const errorRef = useRef<HTMLDivElement>(null)
   const shouldFocusFeaturedRef = useRef(false)
 
   const isLoading = status === 'loading'
@@ -29,6 +33,12 @@ export function RecipeExperience() {
   useEffect(() => {
     if (status !== 'success') return
     resultsHeadingRef.current?.focus()
+  }, [status])
+
+  // Si falla, el bloque de error recibe el foco para que se anuncie y se lea.
+  useEffect(() => {
+    if (status !== 'error') return
+    errorRef.current?.focus()
   }, [status])
 
   // Al elegir una alternativa, el foco pasa al título de la nueva destacada.
@@ -137,6 +147,14 @@ export function RecipeExperience() {
         >
           <Container>
             {isLoading && <RecipeSkeleton />}
+            {status === 'error' && error && (
+              <RecipeError
+                message={error}
+                onRetry={retry}
+                onAdjustIngredients={handleAdjustIngredients}
+                containerRef={errorRef}
+              />
+            )}
             {status === 'success' && response && selectedRecipe && (
               <RecipeResults
                 response={response}
