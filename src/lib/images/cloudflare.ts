@@ -1,8 +1,11 @@
 import 'server-only'
+import sharp from 'sharp'
 
 const REQUEST_TIMEOUT_MS = 45_000
 const MAX_PROMPT_LENGTH = 2048
 const DEFAULT_IMAGE_MODEL = '@cf/black-forest-labs/flux-1-schnell'
+const IMAGE_MAX_DIMENSION = 960
+const IMAGE_WEBP_QUALITY = 78
 const STYLE_SUFFIX =
   'Professional food photography, natural warm window light, shallow depth of field, appetizing, 45-degree angle, no text, no people, no hands.'
 
@@ -20,8 +23,8 @@ export class ImageGenerationError extends Error {
 }
 
 /**
- * Genera una imagen con FLUX.1 schnell (Cloudflare Workers AI) y la devuelve
- * como data URL JPEG lista para usar en un `<Image src={...}>`.
+ * Genera una imagen con FLUX.1 schnell (Cloudflare Workers AI), la recomprime
+ * a WebP con `sharp` y la devuelve como data URL lista para `<Image src={...}>`.
  */
 export async function generateRecipeImage(
   imagePrompt: string,
@@ -79,5 +82,23 @@ export async function generateRecipeImage(
     )
   }
 
-  return `data:image/jpeg;base64,${image}`
+  try {
+    const webpBuffer = await sharp(Buffer.from(image, 'base64'))
+      .resize({
+        width: IMAGE_MAX_DIMENSION,
+        height: IMAGE_MAX_DIMENSION,
+        fit: 'inside',
+        withoutEnlargement: true,
+      })
+      .webp({ quality: IMAGE_WEBP_QUALITY })
+      .toBuffer()
+
+    return `data:image/webp;base64,${webpBuffer.toString('base64')}`
+  } catch (error) {
+    console.warn(
+      '[images/cloudflare] fallo al comprimir a WebP; uso JPEG original',
+      error,
+    )
+    return `data:image/jpeg;base64,${image}`
+  }
 }

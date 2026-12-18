@@ -6,9 +6,15 @@ import { recipeDraftsSchema, type RecipeDraft } from '@/lib/ai/schema'
 
 const REQUEST_TIMEOUT_MS = 45_000
 const DEFAULT_TEXT_MODEL = 'gemini-helium'
+const DEFAULT_THINKING_LEVEL = 'low'
 
 export type AiErrorCode =
-  'config' | 'timeout' | 'quota' | 'provider' | 'invalid_response'
+  | 'config'
+  | 'timeout'
+  | 'quota'
+  | 'unavailable'
+  | 'provider'
+  | 'invalid_response'
 
 export class AiError extends Error {
   constructor(
@@ -61,6 +67,16 @@ function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
   return Promise.race([promise, timeout]).finally(() => clearTimeout(timer))
 }
 
+function getErrorStatus(error: unknown): number | undefined {
+  if (error instanceof ApiError) return error.status
+  if (!error || typeof error !== 'object') return undefined
+
+  const candidate = error as { status?: unknown; statusCode?: unknown }
+  if (typeof candidate.status === 'number') return candidate.status
+  if (typeof candidate.statusCode === 'number') return candidate.statusCode
+  return undefined
+}
+
 export async function generateRecipeDrafts(
   inputIngredients: string[],
 ): Promise<RecipeDraft[]> {
@@ -78,6 +94,9 @@ export async function generateRecipeDrafts(
         {
           model: process.env.GEMINI_TEXT_MODEL || DEFAULT_TEXT_MODEL,
           input: buildRecipePrompt(inputIngredients),
+          generation_config: {
+            thinking_level: DEFAULT_THINKING_LEVEL,
+          },
           response_format: {
             type: 'text',
             mime_type: 'application/json',
@@ -116,10 +135,19 @@ export async function generateRecipeDrafts(
   } catch (error) {
     if (error instanceof AiError) throw error
 
-    if (error instanceof ApiError && error.status === 429) {
+    const status = getErrorStatus(error)
+    if (status === 429) {
       throw new AiError('quota', 'Cuota de Gemini agotada o límite alcanzado', {
         cause: error,
       })
+    }
+
+    if (status === 503) {
+      throw new AiError(
+        'unavailable',
+        'Servicio de Gemini temporalmente saturado',
+        { cause: error },
+      )
     }
 
     throw new AiError('provider', 'Fallo llamando a Gemini', { cause: error })

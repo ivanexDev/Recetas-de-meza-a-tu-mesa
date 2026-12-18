@@ -104,6 +104,16 @@ export async function POST(request: Request) {
         )
       }
 
+      if (error.code === 'unavailable') {
+        return Response.json(
+          {
+            error:
+              'El servicio de IA está temporalmente no disponible. Inténtalo de nuevo en unos segundos.',
+          },
+          { status: 503 },
+        )
+      }
+
       if (error.code === 'config') {
         return Response.json(
           { error: 'El servicio de IA no está configurado.' },
