@@ -1,0 +1,100 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Superficies y texto */
+  --color-canvas: #faf7f2;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f4efe8;
+  --color-ink: #1f1b18;
+  --color-ink-muted: #6b625b;
+  --color-line: #e7dfd5;
+
+  /* Marca y estados */
+  --color-accent: #d81b5b;
+  --color-accent-hover: #b9144a;
+  --color-accent-soft: #fce8ef;
+  --color-herb: #2e6b55;
+  --color-herb-soft: #e7f1ec;
+  --color-warning: #b45309;
+  --color-warning-soft: #fef3e2;
+
+  /* Escala tipográfica */
+  --text-display: clamp(2.5rem, 1.7rem + 3.6vw, 4.25rem);
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -0.035em;
+  --text-section: clamp(1.85rem, 1.4rem + 1.8vw, 2.65rem);
+  --text-section--line-height: 1.08;
+  --text-section--letter-spacing: -0.03em;
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.65;
+
+  /* Radios, sombras y layout */
+  --radius-control: 0.875rem;
+  --radius-card: 1.5rem;
+  --radius-hero: 2rem;
+  --shadow-soft: 0 10px 30px -24px rgb(31 27 24 / 0.28);
+  --shadow-card: 0 18px 48px -28px rgb(31 27 24 / 0.28);
+  --shadow-composer: 0 24px 60px -34px rgb(31 27 24 / 0.3);
+  --container-content: 75rem;
+
+  /* Animaciones */
+  --animate-recipe-enter: recipe-enter 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes recipe-enter {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@theme inline {
+  --font-display: var(--font-fraunces), Georgia, 'Times New Roman', serif;
+  --font-sans:
+    var(--font-inter), ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+    sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
